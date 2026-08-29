@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VERQDUS</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 10%,
+            rgba(255,255,255,.075),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(255,255,255,.025),
+            transparent 25%
+        ),
+        #030303;
+
+    color:#fff;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    overflow-x:hidden;
+}
+
+
+/* =========================================================
+   AMBIENT LIGHT
+========================================================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    left:50%;
+    top:25%;
+
+    transform:
+        translate(-50%,-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.05),
+            transparent 65%
+        );
+
+    filter:blur(35px);
+
+    pointer-events:none;
+
+    z-index:-5;
+
+    animation:
+        ambient 9s ease-in-out infinite alternate;
+}
+
+@keyframes ambient{
+
+    from{
+        transform:
+            translate(-55%,-48%)
+            scale(.9);
+    }
+
+    to{
+        transform:
+            translate(-45%,-52%)
+            scale(1.12);
+    }
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        );
+
+    background-size:80px 80px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 85%
+        );
+
+    z-index:-4;
+}
+
+
+/* =========================================================
+   DUST
+========================================================= */
+
+.dust{
+
+    position:fixed;
+
+    width:2px;
+    height:2px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    opacity:.15;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.7);
+
+    pointer-events:none;
+
+    z-index:-1;
+
+    animation:
+        dustMove linear infinite;
+}
+
+.d1{
+    left:8%;
+    top:85%;
+    animation-duration:13s;
+}
+
+.d2{
+    left:20%;
+    top:70%;
+    animation-duration:17s;
+    animation-delay:2s;
+}
+
+.d3{
+    left:36%;
+    top:92%;
+    animation-duration:15s;
+    animation-delay:4s;
+}
+
+.d4{
+    left:52%;
+    top:80%;
+    animation-duration:18s;
+    animation-delay:1s;
+}
+
+.d5{
+    left:68%;
+    top:90%;
+    animation-duration:14s;
+    animation-delay:5s;
+}
+
+.d6{
+    left:84%;
+    top:75%;
+    animation-duration:16s;
+    animation-delay:3s;
+}
+
+@keyframes dustMove{
+
+    0%{
+        transform:translateY(50px);
+        opacity:0;
+    }
+
+    25%{
+        opacity:.2;
+    }
+
+    75%{
+        opacity:.16;
+    }
+
+    100%{
+        transform:
+            translateY(-100vh)
+            translateX(50px);
+
+        opacity:0;
+    }
+
+}
+
+
+/* =========================================================
+   SPARKLES
+========================================================= */
+
+.sparkle{
+
+    position:fixed;
+
+    width:4px;
+    height:4px;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:20;
+
+    box-shadow:
+        0 0 5px #fff,
+        0 0 14px rgba(255,255,255,.8);
+
+    animation:
+        sparkle 4.5s infinite ease-in-out;
+}
+
+.sparkle::before,
+.sparkle::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.9),
+            transparent
+        );
+}
+
+.sparkle::before{
+    width:30px;
+    height:1px;
+}
+
+.sparkle::after{
+    width:1px;
+    height:30px;
+}
+
+.sparkle:nth-of-type(1){
+    left:11%;
+    top:25%;
+}
+
+.sparkle:nth-of-type(2){
+    left:76%;
+    top:19%;
+    animation-delay:1.3s;
+}
+
+.sparkle:nth-of-type(3){
+    left:87%;
+    top:68%;
+    animation-delay:2.5s;
+}
+
+.sparkle:nth-of-type(4){
+    left:23%;
+    top:78%;
+    animation-delay:3.2s;
+}
+
+.sparkle:nth-of-type(5){
+    left:58%;
+    top:39%;
+    animation-delay:.7s;
+}
+
+@keyframes sparkle{
+
+    0%,100%{
+        opacity:0;
+
+        transform:
+            scale(.3)
+            rotate(0);
+    }
+
+    35%{
+        opacity:.15;
+    }
+
+    50%{
+        opacity:.9;
+
+        transform:
+            scale(1.3)
+            rotate(45deg);
+    }
+
+    70%{
+        opacity:0;
+
+        transform:
+            scale(.5)
+            rotate(90deg);
+    }
+
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+
+    display:none;
+
+    min-height:100vh;
+}
+
+.page.active{
+
+    display:block;
+
+    animation:
+        pageIn .7s ease;
+}
+
+@keyframes pageIn{
+
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.container{
+
+    width:min(1100px,90%);
+
+    margin:auto;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+
+    height:85px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
+}
+
+
+/* =========================================================
+   BRAND — SILVER + SMALL GOLD EFFECT
+========================================================= */
+
+.brand{
+
+    font-size:18px;
+
+    font-weight:900;
+
+    letter-spacing:6px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #555 0%,
+            #aaa 18%,
+            #fff 32%,
+            #d4af37 43%,
+            #fff 49%,
+            #888 65%,
+            #fff 78%,
+            #666 100%
+        );
+
+    background-size:300% auto;
+
+    color:transparent;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    animation:
+        brandMetallic 6s linear infinite;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(255,255,255,.06)
+        );
+}
+
+@keyframes brandMetallic{
+
+    0%{
+        background-position:300% center;
+    }
+
+    100%{
+        background-position:-100% center;
+    }
+
+}
+
+
+/* =========================================================
+   NAV BUTTON
+========================================================= */
+
+.nav-btn{
+
+    position:relative;
+
+    padding:11px 22px;
+
+    border:1px solid #333;
+
+    background:
+        rgba(255,255,255,.025);
+
+    color:#ddd;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:.35s;
+}
+
+.nav-btn:hover{
+
+    color:#000;
+
+    background:#fff;
+
+    border-color:#fff;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,255,255,.12);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:
+        calc(100vh - 85px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+}
+
+.hero-content{
+
+    width:100%;
+}
+
+.small-title{
+
+    color:#777;
+
+    font-size:10px;
+
+    letter-spacing:8px;
+
+    margin-bottom:25px;
+}
+
+
+/* =========================================================
+   MAIN LOGO
+========================================================= */
+
+.logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:0;
+
+    font-size:
+        clamp(55px,10vw,110px);
+
+    font-weight:900;
+
+    letter-spacing:14px;
+
+    margin-left:14px;
+}
+
+.logo span{
+
+    display:inline-block;
+
+    opacity:0;
+
+    transform:
+        translateY(25px)
+        scale(.8);
+
+    filter:blur(8px);
+
+    background:
+        linear-gradient(
+            120deg,
+            #444,
+            #fff 22%,
+            #aaa 42%,
+            #fff 55%,
+            #666 78%,
+            #fff
+        );
+
+    background-size:250% 100%;
+
+    color:transparent;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    animation:
+        letterReveal .8s
+        cubic-bezier(.2,.8,.2,1)
+        forwards,
+
+        silverShine 5s
+        linear infinite;
+}
+
+.logo span:nth-child(1){
+    animation-delay:.25s;
+}
+
+.logo span:nth-child(2){
+    animation-delay:.45s;
+}
+
+.logo span:nth-child(3){
+    animation-delay:.65s;
+}
+
+.logo span:nth-child(4){
+    animation-delay:.85s;
+}
+
+.logo span:nth-child(5){
+    animation-delay:1.05s;
+}
+
+.logo span:nth-child(6){
+    animation-delay:1.25s;
+}
+
+.logo span:nth-child(7){
+    animation-delay:1.45s;
+}
+
+@keyframes letterReveal{
+
+    0%{
+        opacity:0;
+
+        transform:
+            translateY(25px)
+            scale(.8);
+
+        filter:blur(8px);
+    }
+
+    70%{
+        opacity:1;
+
+        transform:
+            translateY(-3px)
+            scale(1.04);
+
+        filter:blur(0);
+    }
+
+    100%{
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:blur(0);
+    }
+
+}
+
+@keyframes silverShine{
+
+    0%{
+        background-position:
+            250% center;
+    }
+
+    100%{
+        background-position:
+            -50% center;
+    }
+
+}
+
+
+/* =========================================================
+   GOLD LINE
+========================================================= */
+
+.line{
+
+    width:110px;
+
+    height:1px;
+
+    margin:24px auto 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #777,
+            #d4af37,
+            #777,
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px
+        rgba(212,175,55,.12);
+}
+
+
+/* =========================================================
+   MOTTO
+========================================================= */
+
+.hero-motto{
+
+    margin-bottom:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:3px;
+}
+
+.hero-motto .keep{
+
+    color:#f2f2f2;
+
+    font-size:
+        clamp(20px,3.2vw,36px);
+
+    font-weight:800;
+
+    letter-spacing:
+        clamp(4px,.7vw,7px);
+
+    line-height:1;
+
+    text-transform:uppercase;
+
+    text-shadow:
+        0 5px 20px
+        rgba(255,255,255,.06);
+}
+
+.hero-motto .stage{
+
+    color:#777;
+
+    font-size:
+        clamp(15px,2.5vw,28px);
+
+    font-weight:700;
+
+    letter-spacing:
+        clamp(3px,.6vw,6px);
+
+    line-height:1.1;
+
+    text-transform:uppercase;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.hero-description{
+
+    color:#666;
+
+    font-size:11px;
+
+    letter-spacing:5px;
+
+    margin-bottom:38px;
+}
+
+
+/* =========================================================
+   MAIN BUTTON
+========================================================= */
+
+.member-main-btn{
+
+    position:relative;
+
+    min-width:220px;
+
+    padding:17px 30px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #ddd,
+            #fff,
+            #aaa,
+            #fff,
+            #ddd
+        );
+
+    background-size:300% auto;
+
+    border:0;
+
+    color:#050505;
+
+    font-weight:900;
+
+    letter-spacing:4px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    animation:
+        buttonSilver 5s linear infinite;
+
+    transition:.4s;
+}
+
+@keyframes buttonSilver{
+
+    0%{
+        background-position:
+            300% center;
+    }
+
+    100%{
+        background-position:
+            -100% center;
+    }
+
+}
+
+.member-main-btn:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    box-shadow:
+        0 15px 40px
+        rgba(255,255,255,.08);
+}
+
+
+/* =========================================================
+   MEMBERS
+========================================================= */
+
+.members-page{
+
+    padding-bottom:80px;
+}
+
+.members-header{
+
+    text-align:center;
+
+    padding:70px 0 45px;
+}
+
+.members-header h1{
+
+    font-size:
+        clamp(45px,8vw,75px);
+
+    font-weight:900;
+
+    letter-spacing:10px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #555,
+            #fff 30%,
+            #aaa 48%,
+            #fff 70%,
+            #555
+        );
+
+    background-size:250% auto;
+
+    color:transparent;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    animation:
+        metallic 6s linear infinite;
+}
+
+.members-header p{
+
+    color:#666;
+
+    font-size:10px;
+
+    letter-spacing:5px;
+
+    margin-top:15px;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box{
+
+    max-width:580px;
+
+    margin:35px auto 0;
+
+    display:flex;
+
+    padding:6px;
+
+    background:#0b0b0b;
+
+    border:1px solid #292929;
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:14px;
+
+    border:0;
+
+    outline:none;
+
+    background:transparent;
+
+    color:#fff;
+
+    font-size:13px;
+}
+
+.search-box input::placeholder{
+
+    color:#555;
+}
+
+.search-box button{
+
+    padding:0 23px;
+
+    border:0;
+
+    background:
+        linear-gradient(
+            110deg,
+            #aaa,
+            #fff,
+            #aaa
+        );
+
+    color:#000;
+
+    font-size:10px;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:17px;
+
+    margin-bottom:30px;
+}
+
+.section-title::before,
+.section-title::after{
+
+    content:"";
+
+    width:90px;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #777
+        );
+}
+
+.section-title::after{
+
+    background:
+        linear-gradient(
+            90deg,
+            #777,
+            transparent
+        );
+}
+
+.section-title h2{
+
+    font-size:21px;
+
+    letter-spacing:7px;
+
+    color:#d4af37;
+
+    text-shadow:
+        0 0 15px
+        rgba(212,175,55,.15);
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.members-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.member-card{
+
+    position:relative;
+
+    min-height:105px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:16px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #111,
+            #080808 60%,
+            #101010
+        );
+
+    border:1px solid #333;
+
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.member-card:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(212,175,55,.7);
+
+    box-shadow:
+
+        0 18px 45px
+        rgba(0,0,0,.7),
+
+        0 0 25px
+        rgba(212,175,55,.04);
+}
+
+.member-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:70%;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d4af37,
+            transparent
+        );
+
+    animation:
+        cardShine 6s infinite;
+}
+
+@keyframes cardShine{
+
+    0%,55%{
+        left:-100%;
+    }
+
+    100%{
+        left:150%;
+    }
+
+}
+
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+.avatar{
+
+    width:58px;
+    height:58px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border:
+        1px solid #d4af37;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #555,
+            #222 35%,
+            #080808 75%
+        );
+
+    color:#eee;
+
+    font-size:19px;
+
+    font-weight:900;
+
+    box-shadow:
+
+        inset 0 0 15px
+        rgba(255,255,255,.06),
+
+        0 0 20px
+        rgba(212,175,55,.08);
+}
+
+.member-info{
+
+    min-width:0;
+}
+
+.member-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    color:#eee;
+}
+
+
+/* =========================================================
+   OWNER — GOLD LUXURY
+========================================================= */
+
+.rank{
+
+    display:inline-flex;
+
+    margin-top:8px;
+
+    padding:5px 10px;
+
+    border:
+        1px solid
+        rgba(212,175,55,.5);
+
+    color:#d4af37;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(212,175,55,.12),
+            rgba(212,175,55,.025)
+        );
+
+    font-size:9px;
+
+    font-weight:900;
+
+    letter-spacing:1.5px;
+
+    box-shadow:
+
+        inset 0 0 12px
+        rgba(212,175,55,.035),
+
+        0 0 12px
+        rgba(212,175,55,.04);
+}
+
+
+/* =========================================================
+   FACEBOOK
+========================================================= */
+
+.facebook{
+
+    margin-left:auto;
+
+    width:38px;
+    height:38px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:#111;
+
+    border:1px solid #333;
+
+    color:#ddd;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    transition:.35s;
+}
+
+.facebook:hover{
+
+    background:#d4af37;
+
+    color:#000;
+
+    border-color:#d4af37;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.back-home{
+
+    display:block;
+
+    margin:35px auto 0;
+
+    padding:11px 22px;
+
+    border:1px solid #333;
+
+    background:transparent;
+
+    color:#777;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.back-home:hover{
+
+    color:#d4af37;
+
+    border-color:#d4af37;
+}
+
+
+/* =========================================================
+   NO RESULT
+========================================================= */
+
+.no-result{
+
+    display:none;
+
+    text-align:center;
+
+    color:#555;
+
+    padding:35px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:850px){
+
+    .members-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .container{
+
+        width:92%;
+    }
+
+    .navbar{
+
+        height:70px;
+    }
+
+    .brand{
+
+        font-size:14px;
+
+        letter-spacing:4px;
+    }
+
+    .nav-btn{
+
+        padding:9px 13px;
+    }
+
+    .logo{
+
+        letter-spacing:6px;
+
+        margin-left:6px;
+    }
+
+    .hero-description{
+
+        letter-spacing:2px;
+    }
+
+    .hero-motto{
+
+        gap:4px;
+    }
+
+    .hero-motto .keep{
+
+        font-size:20px;
+
+        letter-spacing:3px;
+    }
+
+    .hero-motto .stage{
+
+        font-size:15px;
+
+        letter-spacing:2.5px;
+    }
+
+    .members-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-title::before,
+    .section-title::after{
+
+        width:40px;
+    }
+
+    .members-header h1{
+
+        letter-spacing:6px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     DUST
+========================================================= -->
+
+<div class="dust d1"></div>
+<div class="dust d2"></div>
+<div class="dust d3"></div>
+<div class="dust d4"></div>
+<div class="dust d5"></div>
+<div class="dust d6"></div>
+
+
+<!-- =========================================================
+     SPARKLES
+========================================================= -->
+
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+
+
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+
+<div
+    id="homePage"
+    class="page active">
+
+    <div class="container">
+
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar">
+
+            <div class="brand">
+                VERQDUS
+            </div>
+
+            <button
+                class="nav-btn"
+                onclick="showMembers()">
+
+                MEMBER
+
+            </button>
+
+        </nav>
+
+
+
+        <!-- HERO -->
+
+        <main class="hero">
+
+            <div class="hero-content">
+
+
+                <div class="small-title">
+
+                    ESTABLISHED • VERQDUS
+
+                </div>
+
+
+                <!-- MAIN LOGO -->
+
+                <div class="logo">
+
+                    <span>V</span>
+                    <span>E</span>
+                    <span>R</span>
+                    <span>Q</span>
+                    <span>D</span>
+                    <span>U</span>
+                    <span>S</span>
+
+                </div>
+
+
+                <!-- SMALL LUXURY LINE -->
+
+                <div class="line"></div>
+
+
+                <!-- MOTTO -->
+
+                <div class="hero-motto">
+
+                    <div class="keep">
+                        KEEP WINNING
+                    </div>
+
+                    <div class="stage">
+                        STANDING ON STAGE
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="hero-description">
+
+                    PRIVATE MEMBERS COMMUNITY
+
+                </div>
+
+
+                <!-- ENTER -->
+
+                <button
+                    class="member-main-btn"
+                    onclick="showMembers()">
+
+                    ENTER
+
+                </button>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     MEMBERS
+========================================================= -->
+
+<div
+    id="memberPage"
+    class="page members-page">
+
+    <div class="container">
+
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar">
+
+            <div class="brand">
+                VERQDUS
+            </div>
+
+            <button
+                class="nav-btn"
+                onclick="showHome()">
+
+                HOME
+
+            </button>
+
+        </nav>
+
+
+
+        <!-- HEADER -->
+
+        <header class="members-header">
+
+
+            <h1>
+                MEMBER LIST
+            </h1>
+
+
+            <p>
+                VERQDUS PRIVATE MEMBERS
+            </p>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <input
+                    id="memberSearch"
+                    type="text"
+                    placeholder="Search members..."
+                >
+
+                <button
+                    onclick="searchMembers()">
+
+                    SEARCH
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- OWNER -->
+
+        <section>
+
+
+            <div class="section-title">
+
+                <h2>
+                    O W N E R
+                </h2>
+
+            </div>
+
+
+
+            <div
+                class="members-grid"
+                id="membersGrid">
+
+
+                <!-- MEMBER -->
+
+                <div
+                    class="member-card"
+                    data-name="Draqen Verqdus">
+
+
+                    <div class="avatar">
+
+                        V
+
+                    </div>
+
+
+                    <div class="member-info">
+
+
+                        <div class="member-name">
+
+                            Draqen Verqdus
+
+                        </div>
+
+
+                        <!-- OWNER -->
+
+                        <div class="rank">
+
+                            ♛ OWNER
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        class="facebook"
+                        href="https://www.facebook.com/share/17zCw6L8Yn/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        f
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div
+                id="noResult"
+                class="no-result">
+
+                ไม่พบสมาชิก
+
+            </div>
+
+
+            <button
+                class="back-home"
+                onclick="showHome()">
+
+                ← BACK TO HOME
+
+            </button>
+
+
+        </section>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+function hidePages(){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page){
+
+            page.classList.remove("active");
+
+        });
+
+}
+
+
+function showHome(){
+
+    hidePages();
+
+    document
+        .getElementById("homePage")
+        .classList
+        .add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+function showMembers(){
+
+    hidePages();
+
+    document
+        .getElementById("memberPage")
+        .classList
+        .add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchMembers(){
+
+    const query =
+        document
+        .getElementById("memberSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const members =
+        document
+        .querySelectorAll(".member-card");
+
+
+    let found = false;
+
+
+    members.forEach(function(member){
+
+        const name =
+            member
+            .dataset
+            .name
+            .toLowerCase();
+
+
+        if(name.includes(query)){
+
+            member.style.display = "flex";
+
+            found = true;
+
+        }else{
+
+            member.style.display = "none";
+
+        }
+
+    });
+
+
+    document
+        .getElementById("noResult")
+        .style.display =
+            found
+            ? "none"
+            : "block";
+
+}
+
+
+document
+    .getElementById("memberSearch")
+    .addEventListener(
+        "input",
+        searchMembers
+    );
+
+</script>
+
+</body>
+
+</html>
