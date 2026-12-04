@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIRAYU — PORTFOLIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#eee;
+ font-family:'Kanit',sans-serif;
+ overflow:hidden;
+}
+:root{--gray:#888;--line:#ffffff20}
+
+.cover{
+ position:fixed;inset:0;z-index:1000;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;background:#080808;
+ transition:1s ease;
+}
+.cover:before{
+ content:"";position:absolute;inset:25px;
+ border:1px solid #ffffff20;
+ pointer-events:none;
+}
+.cover:after{
+ content:"";position:absolute;width:450px;height:450px;
+ border-radius:50%;background:#ffffff08;
+ filter:blur(100px);pointer-events:none;
+}
+.cover.hide{opacity:0;visibility:hidden}
+.cover-content{position:relative;z-index:2;animation:up 1.5s ease}
+.cover small{
+ font:10px Montserrat;letter-spacing:8px;color:#888;
+}
+.cover h1{
+ font-size:clamp(42px,8vw,85px);
+ font-weight:200;letter-spacing:5px;margin:25px 0;
+}
+.cover p{font:11px Montserrat;letter-spacing:5px;color:#777}
+.enter-btn{
+ margin-top:45px;padding:15px 55px;
+ background:transparent;color:#fff;
+ border:1px solid #888;letter-spacing:5px;
+ cursor:pointer;transition:.4s;
+}
+.enter-btn:hover{background:#fff;color:#000;border-color:#fff}
+
+nav{
+ position:fixed;top:0;width:100%;z-index:100;
+ padding:23px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ background:#090909dd;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font:17px Montserrat;letter-spacing:5px}
+nav a{
+ color:#888;text-decoration:none;margin-left:22px;
+ font:10px Montserrat;letter-spacing:2px;transition:.3s;
+}
+nav a:hover{color:white}
+
+section{
+ min-height:100vh;padding:120px 10%;
+ display:flex;flex-direction:column;justify-content:center;
+ position:relative;overflow:hidden;
+}
+section:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 80% 20%,#ffffff09,transparent 45%);
+}
+section>*{position:relative;z-index:1}
+
+.hero{
+ background:
+ linear-gradient(120deg,#111 0%,#080808 55%,#171717 100%);
+}
+.hero:after{
+ content:"";position:absolute;right:8%;top:20%;
+ width:1px;height:60%;background:#ffffff18;
+}
+.tag,.section-sub{
+ font:11px Montserrat;letter-spacing:5px;color:#777;
+ margin-bottom:25px;
+}
+.hero h1{
+ font:200 clamp(55px,10vw,115px)/1.08 Montserrat;
+ letter-spacing:3px;
+}
+.hero h2{font-weight:200;color:#888;margin-top:25px}
+.hero p{color:#999;margin-top:25px;font-size:14px}
+.line{width:65px;height:1px;background:#aaa;margin:30px 0}
+
+.section-title{
+ font:200 clamp(35px,6vw,65px) Montserrat;
+ letter-spacing:4px;margin-bottom:25px;
+}
+.content{
+ max-width:850px;color:#aaa;
+ font-size:17px;font-weight:300;line-height:2.1;
+}
+.about{background:#101010}
+.interest{background:#080808}
+.skills{background:#111}
+.goals{background:#090909}
+.contact{background:#0d0d0d;text-align:center;align-items:center}
+
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;margin-top:30px;
+}
+.card{
+ padding:32px 28px;min-height:190px;
+ background:linear-gradient(145deg,#171717,#101010);
+ border:1px solid #ffffff18;
+ transition:.4s;
+}
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#ffffff65;
+ background:#1c1c1c;
+}
+.number{font:30px Montserrat;color:#555;margin-bottom:20px}
+.card h3{font-weight:300;font-size:21px;margin-bottom:12px}
+.card p{font-size:14px;color:#888;line-height:1.9}
+
+.picture{
+ width:100%;height:230px;object-fit:cover;
+ filter:grayscale(100%);opacity:.75;margin:25px 0;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+.contact .line{margin:30px auto}
+.contact p{margin-top:12px;color:#999}
+.contact a{color:white;text-decoration:none;border-bottom:1px solid #777}
+
+footer{
+ padding:25px;text-align:center;color:#555;
+ font:9px Montserrat;letter-spacing:3px;
+ background:#080808;
+}
+
+/* MUSIC PLAYER */
+.music-player{
+ position:fixed;bottom:20px;left:20px;z-index:500;
+ display:flex;align-items:center;gap:13px;
+ width:290px;padding:12px 15px;
+ background:#171717eF;backdrop-filter:blur(20px);
+ border:1px solid #ffffff25;border-radius:8px;
+ box-shadow:0 10px 35px #0008;
+}
+.music-cover{
+ width:45px;height:45px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#555,#111);
+ border:1px solid #555;font-size:22px;
+}
+.music-info{flex:1;min-width:0}
+.music-name{font-size:12px;white-space:nowrap}
+.music-artist{font:9px Montserrat;color:#888;letter-spacing:2px;margin-top:3px}
+.music-status{font:8px Montserrat;color:#aaa;letter-spacing:1px;margin-top:4px}
+#musicButton{
+ width:36px;height:36px;border-radius:50%;
+ background:white;color:black;border:0;cursor:pointer;
+}
+#youtubePlayer{
+ position:fixed;left:-500px;top:-500px;
+ width:200px;height:113px;
+}
+
+@keyframes up{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px){
+ nav{padding:18px 5%}
+ nav .links{display:none}
+ section{padding:100px 7%}
+ .content{font-size:15px}
+ .music-player{left:12px;bottom:12px;width:275px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover" id="cover">
+ <div class="cover-content">
+  <small>PERSONAL PORTFOLIO</small>
+  <h1>ยินดีต้อนรับ</h1>
+  <p>WELCOME TO MY WORLD</p>
+  <button class="enter-btn" onclick="enterSite()">ENTER</button>
+ </div>
+</div>
+
+<nav>
+ <div class="logo">JIRAYU.</div>
+ <div class="links">
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#interest">INTEREST</a>
+  <a href="#skills">SKILLS</a>
+  <a href="#goals">GOALS</a>
+  <a href="#contact">CONTACT</a>
+ </div>
+</nav>
+
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="tag">WELCOME TO MY PORTFOLIO</div>
+  <h1>JIRAYU<br>TONSOKRI</h1>
+  <h2>My Life. My Story. My Future.</h2>
+  <div class="line"></div>
+  <p>ทุกความสำเร็จเริ่มต้นจากการลงมือทำ</p>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="reveal">
+  <div class="section-sub">01 / PROFILE</div>
+  <h1 class="section-title">ABOUT ME.</h1>
+  <div class="content">
+   สวัสดีครับ ผมชื่อ จิรายุ ต้อนโสกรี
+   เป็นคนที่ชอบเรียนรู้สิ่งใหม่ ๆ สนใจเทคโนโลยี เกม
+   และการพัฒนาตัวเอง ผมเชื่อว่าทุกประสบการณ์
+   สามารถทำให้เราเติบโตได้
+  </div>
+ </div>
+</section>
+
+<section class="interest" id="interest">
+ <div class="reveal">
+  <div class="section-sub">02 / INTEREST</div>
+  <h1 class="section-title">MY INTEREST.</h1>
+  <div class="grid">
+   <div class="card"><div class="number">01</div><h3>Technology</h3><p>สนใจเทคโนโลยี คอมพิวเตอร์ และนวัตกรรมใหม่ ๆ</p></div>
+   <div class="card"><div class="number">02</div><h3>Gaming</h3><p>ชื่นชอบเกมและโลกของการออกแบบเกม</p></div>
+   <div class="card"><div class="number">03</div><h3>Football</h3><p>สนใจกีฬาและการออกกำลังกาย</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="skills" id="skills">
+ <div class="reveal">
+  <div class="section-sub">03 / SKILLS</div>
+  <h1 class="section-title">MY SKILLS.</h1>
+  <div class="grid">
+   <div class="card"><div class="number">01</div><h3>Creativity</h3><p>ความคิดสร้างสรรค์และการออกแบบ</p></div>
+   <div class="card"><div class="number">02</div><h3>Technology</h3><p>การเรียนรู้และใช้งานเทคโนโลยี</p></div>
+   <div class="card"><div class="number">03</div><h3>Teamwork</h3><p>การทำงานร่วมกับผู้อื่น</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="goals" id="goals">
+ <div class="reveal">
+  <div class="section-sub">04 / MY FUTURE</div>
+  <h1 class="section-title">GOALS & DREAMS.</h1>
+  <div class="content">
+   ผมต้องการพัฒนาความสามารถของตัวเอง
+   เรียนรู้ประสบการณ์ใหม่ ๆ และสร้างอนาคตที่มั่นคง
+   ด้วยความพยายาม
+  </div>
+  <div class="grid">
+   <div class="card"><h3>MY GOAL</h3><p>พัฒนาตัวเองให้เก่งขึ้นในทุก ๆ วัน</p></div>
+   <div class="card"><h3>MY DREAM</h3><p>มีชีวิตที่ดี ประสบความสำเร็จ และดูแลครอบครัวได้</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="reveal">
+  <div class="section-sub">05 / CONTACT</div>
+  <h1 class="section-title">GET IN TOUCH.</h1>
+  <p class="content">ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์ของผม</p>
+  <div class="line"></div>
+  <p>NAME : JIRAYU TONSOKRI</p>
+  <p>THANK YOU FOR VISITING.</p>
+ </div>
+</section>
+
+<footer>© 2026 JIRAYU PORTFOLIO — ALL RIGHTS RESERVED</footer>
+
+<div class="music-player">
+ <div class="music-cover">♫</div>
+ <div class="music-info">
+  <div class="music-name">Is There Someone Else?</div>
+  <div class="music-artist">THE WEEKND</div>
+  <div class="music-status" id="musicStatus">READY TO PLAY</div>
+ </div>
+ <button id="musicButton" onclick="toggleMusic()">▶</button>
+</div>
+
+<div id="youtubePlayer"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+let playerReady=false;
+let isPlaying=false;
+let startWhenReady=false;
+
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('youtubePlayer',{
+  height:'113',
+  width:'200',
+  videoId:'i4ZuseKFBF0',
+  playerVars:{
+   autoplay:0,
+   controls:0,
+   loop:1,
+   playlist:'i4ZuseKFBF0',
+   playsinline:1
+  },
+  events:{
+   onReady:function(){
+    playerReady=true;
+    if(startWhenReady){
+     player.playVideo();
+     startWhenReady=false;
+    }
+   },
+   onStateChange:function(event){
+    if(event.data===YT.PlayerState.PLAYING) updateMusic(true);
+    if(event.data===YT.PlayerState.PAUSED ||
+       event.data===YT.PlayerState.ENDED) updateMusic(false);
+   }
+  }
+ });
+}
+
+function enterSite(){
+ document.getElementById('cover').classList.add('hide');
+ document.body.style.overflow='auto';
+
+ if(playerReady){
+  player.playVideo();
+ }else{
+  startWhenReady=true;
+  document.getElementById('musicStatus').textContent='LOADING MUSIC...';
+ }
+}
+
+function toggleMusic(){
+ if(!playerReady){
+  document.getElementById('musicStatus').textContent='LOADING MUSIC...';
+  return;
+ }
+ if(isPlaying){
+  player.pauseVideo();
+ }else{
+  player.playVideo();
+ }
+}
+
+function updateMusic(state){
+ isPlaying=state;
+ document.getElementById('musicButton').textContent=state?'Ⅱ':'▶';
+ document.getElementById('musicStatus').textContent=
+  state?'NOW PLAYING':'PAUSED';
+}
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) entry.target.classList.add('show');
+ });
+},{threshold:.15});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.body.style.overflow='hidden';
+</script>
+
+</body>
+</html>
